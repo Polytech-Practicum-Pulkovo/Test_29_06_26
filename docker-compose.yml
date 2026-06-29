@@ -1,11 +1,8 @@
 version: '3.8'
 
 services:
-  user-service:
-    build: ./user-service
-    container_name: user_service
-    environment:
-      # !! ЗАМЕНИТЕ <IP_ПК1> на реальный IP первого компьютера
-      DATABASE_URL: postgresql://postgres:postgres123@192.168.42.164:5432/usersdb
+  frontend:
+    build: ./frontend
+    container_name: frontend
     ports:
-      - "8002:8002"   # открываем наружу — nginx на ПК 1 будет обращаться сюда
+      - "80:80"
